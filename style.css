@@ -1,13 +1,12 @@
 .container {
+    width: 960px;
     display: flex;
     flex-flow: row wrap;
 }
 
 .gridSquare {
     display: flex;
-    flex-basis: 21%;
+    flex-basis: 5.5%;
     height: 50px;
-    width: 50px;
-    margin: 10px;
     border: 2px solid black;
 }
