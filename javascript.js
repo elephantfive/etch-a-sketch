@@ -11,10 +11,10 @@ function generateGrid(gridSize) {
         const gridSquare = document.createElement("div");
         gridSquare.className += "gridSquare";
         gridSquare.style.setProperty("flex-basis", `${90 / gridSize}%`);
-        gridSquare.style.opacity = 0;
+        gridSquare.opacity = 0;
         gridSquare.addEventListener("mouseover", () => {
-            gridSquare.style.backgroundColor = `rgba(${getRandomInt(255)}, ${getRandomInt(255)}, ${getRandomInt(255)})`;
-            gridSquare.style.opacity += 1;
+            gridSquare.opacity += 0.1
+            gridSquare.style.backgroundColor = `rgba(${getRandomInt(255)}, ${getRandomInt(255)}, ${getRandomInt(255)}, ${gridSquare.opacity})`;
         });
         container.appendChild(gridSquare);
     }
