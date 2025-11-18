@@ -3,12 +3,18 @@ const gridButton = document.querySelector("button");
 function generateGrid(gridSize) {
     const container = document.querySelector(".container");
 
+    function getRandomInt(max) {
+        return Math.floor(Math.random() * max);
+    }
+
     for (let i = 0; i < gridSize ** 2; i++) {
         const gridSquare = document.createElement("div");
         gridSquare.className += "gridSquare";
         gridSquare.style.setProperty("flex-basis", `${90 / gridSize}%`);
+        gridSquare.style.opacity = 0;
         gridSquare.addEventListener("mouseover", () => {
-            gridSquare.style.backgroundColor = "black";
+            gridSquare.style.backgroundColor = `rgba(${getRandomInt(255)}, ${getRandomInt(255)}, ${getRandomInt(255)})`;
+            gridSquare.style.opacity += 1;
         });
         container.appendChild(gridSquare);
     }
