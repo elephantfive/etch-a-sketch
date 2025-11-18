@@ -1,5 +1,3 @@
-const gridButton = document.querySelector("button");
-
 function generateGrid(gridSize) {
     const container = document.querySelector(".container");
 
@@ -20,18 +18,20 @@ function generateGrid(gridSize) {
     }
 }
 
-gridButton.addEventListener("click", () => {
-    const container = document.querySelector(".container");
-    const gridSize = Number(prompt("New grid size:"));
-    if (gridSize >= 1 && gridSize <= 100 && Number.isInteger(gridSize)) {
-        while(container.firstChild) {
-            container.removeChild(container.firstChild);
+(function () {
+    const gridButton = document.querySelector("button");
+    gridButton.addEventListener("click", () => {
+        const container = document.querySelector(".container");
+        const gridSize = Number(prompt("New grid size:"));
+        if (gridSize >= 1 && gridSize <= 100 && Number.isInteger(gridSize)) {
+            while(container.firstChild) {
+                container.removeChild(container.firstChild);
+            }
+            generateGrid(gridSize);
+        } else {
+            alert("Grid size invalid. Enter a number between 1 and 100.")
         }
-        generateGrid(gridSize);
-    } else {
-        alert("Grid size invalid. Enter a number between 1 and 100.")
-    }
-});
-
+    });
+}) ()
 
 generateGrid(16);
